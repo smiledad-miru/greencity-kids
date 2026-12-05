@@ -15,12 +15,13 @@ html,body{margin:0;height:100%;background:#f5f7f8;font-family:-apple-system,Blin
 #fb a{color:#0a6fab;font-weight:700}
 </style></head><body>
 <iframe id="f" title="그린시티교회 소년부 출석부" allow="clipboard-write"></iframe>
-<div id="fb">화면이 열리지 않나요? <a href="https://script.google.com/macros/s/AKfycbwxwjXR7xmLoyvnUVWCjol9dUThRRf-ylkoE6Pvkv_45flQHlCaUCpOFRNADeJ2tZ29/exec" target="_top">여기를 눌러 바로 열기</a></div>
+<div id="fb">화면이 늦게 열리고 있어요. <a href="#" id="rl">다시 불러오기</a></div>
 <script>(function(){
 var EX='https://script.google.com/macros/s/AKfycbwxwjXR7xmLoyvnUVWCjol9dUThRRf-ylkoE6Pvkv_45flQHlCaUCpOFRNADeJ2tZ29/exec', f=document.getElementById('f'), fb=document.getElementById('fb'), loaded=false;
 f.onload=function(){ loaded=true; };
 f.src=EX+(location.hash||'');
 if(location.hash&&history.replaceState) history.replaceState(null,'',location.pathname);
 setTimeout(function(){ if(!loaded) fb.style.display='block'; },15000);
+document.getElementById('rl').onclick=function(e){ e.preventDefault(); fb.style.display='none'; loaded=false; f.src=EX+'?r='+Date.now(); setTimeout(function(){ if(!loaded) fb.style.display='block'; },20000); };
 })();</script>
 </body></html>
